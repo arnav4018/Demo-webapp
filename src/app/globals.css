@@ -1,26 +1,158 @@
 @import "tailwindcss";
+@theme {
+  --color-primary-50: #fef7ee;
+  --color-primary-100: #fdecd3;
+  --color-primary-200: #fbd5a5;
+  --color-primary-300: #f7b96c;
+  --color-primary-400: #f59430;
+  --color-primary-500: #f37316;
+  --color-primary-600: #e4590c;
+  --color-primary-700: #bd430c;
+  --color-primary-800: #973512;
+  --color-primary-900: #7c2d12;
+  
+  --color-secondary-50: #f0fdf4;
+  --color-secondary-100: #dcfce7;
+  --color-secondary-200: #bbf7d0;
+  --color-secondary-300: #86efac;
+  --color-secondary-400: #4ade80;
+  --color-secondary-500: #22c55e;
+  --color-secondary-600: #16a34a;
+  --color-secondary-700: #15803d;
+  --color-secondary-800: #166534;
+  --color-secondary-900: #14532d;
+  
+  --color-accent-50: #fdf2f8;
+  --color-accent-100: #fce7f3;
+  --color-accent-200: #fbcfe8;
+  --color-accent-300: #f9a8d4;
+  --color-accent-400: #f472b6;
+  --color-accent-500: #ec4899;
+  --color-accent-600: #db2777;
+  --color-accent-700: #be185d;
+  --color-accent-800: #9d174d;
+  --color-accent-900: #831843;
+  
+  --color-blush-50: #fef7f7;
+  --color-blush-100: #feecec;
+  --color-blush-200: #fddede;
+  --color-blush-300: #fbc5c5;
+  --color-blush-400: #f79d9d;
+  --color-blush-500: #f07575;
+  --color-blush-600: #e54d4d;
+  --color-blush-700: #d73535;
+  --color-blush-800: #b22d2d;
+  --color-blush-900: #942b2b;
+  
+  --color-sage-50: #f6f7f6;
+  --color-sage-100: #e3e6e3;
+  --color-sage-200: #c7cfc7;
+  --color-sage-300: #9fb09f;
+  --color-sage-400: #789478;
+  --color-sage-500: #5d785d;
+  --color-sage-600: #4a614a;
+  --color-sage-700: #3d503d;
+  --color-sage-800: #344234;
+  --color-sage-900: #2d382d;
+  
+  --color-cream-50: #fefdfb;
+  --color-cream-100: #fdf9f3;
+  --color-cream-200: #faf2e5;
+  --color-cream-300: #f5e8d0;
+  --color-cream-400: #edd9b3;
+  --color-cream-500: #e3c48c;
+  --color-cream-600: #d4a574;
+  --color-cream-700: #c08a5c;
+  --color-cream-800: #a06f4d;
+  --color-cream-900: #845b41;
+  
+  --font-family-sans: var(--font-inter), system-ui, sans-serif;
+  --font-family-display: var(--font-poppins), system-ui, sans-serif;
+}
 
+/* Custom font variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-poppins);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Custom utilities for the thrift aesthetic */
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .gradient-text {
+    background: linear-gradient(to right, theme(colors.primary.600), theme(colors.accent.600));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .shadow-soft {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08), 0 2px 10px -2px rgba(0, 0, 0, 0.04);
+  }
+
+  .backdrop-blur-soft {
+    backdrop-filter: blur(8px);
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .animate-bounce-soft {
+    animation: bounceSoft 0.6s ease-in-out;
+  }
+  
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-1000 { animation-delay: 1000ms; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bounceSoft {
+  0%, 20%, 53%, 80%, 100% { transform: translate3d(0,0,0); }
+  40%, 43% { transform: translate3d(0,-5px,0); }
+  70% { transform: translate3d(0,-2px,0); }
+  90% { transform: translate3d(0,-1px,0); }
+}
+
+/* Smooth scrolling and animations */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: theme(colors.neutral.100);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: theme(colors.neutral.300);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: theme(colors.neutral.400);
 }
